@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Vortex Duel - Premium Multiplayer Arcade</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background grid layer for atmospheric effect -->
+    <div class="stars-bg"></div>
+    <div class="scanlines"></div>
+
+    <!-- Main App Container -->
+    <div id="app-container">
+        
+        <!-- ================= MAIN MENU ================= -->
+        <section id="menu-screen" class="glass-panel active">
+            <div class="title-container">
+                <h1 class="neon-title" data-text="NEON VORTEX">NEON VORTEX</h1>
+                <p class="subtitle">1-Player vs CPU / 2-Player Local Battle</p>
+            </div>
+
+            <div class="lobby-setup">
+                <!-- Player 1 Customizer -->
+                <div class="player-setup card-p1">
+                    <div class="card-header">
+                        <i class="fa-solid fa-gamepad icon-p1"></i>
+                        <h2>PLAYER 1</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="p1-name">Pilot Name</label>
+                        <input type="text" id="p1-name" value="Cyber Hunter" maxlength="15">
+                    </div>
+                    <div class="form-group">
+                        <label>Color Theme</label>
+                        <div class="color-picker-group">
+                            <button class="color-btn active" data-color="cyan" style="--btn-color: #00f3ff;"></button>
+                            <button class="color-btn" data-color="blue" style="--btn-color: #0066ff;"></button>
+                            <button class="color-btn" data-color="green" style="--btn-color: #39ff14;"></button>
+                            <button class="color-btn" data-color="yellow" style="--btn-color: #ffff00;"></button>
+                        </div>
+                    </div>
+                    <div class="controls-guide">
+                        <h3>CONTROLS</h3>
+                        <div class="keys">
+                            <span class="key">W</span>
+                            <span class="key-label">Thrust</span>
+                        </div>
+                        <div class="keys">
+                            <span class="key">A</span>
+                            <span class="key">D</span>
+                            <span class="key-label">Rotate</span>
+                        </div>
+                        <div class="keys">
+                            <span class="key space-key">Space</span>
+                            <span class="key-label">Fire Weapon</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Settings (Center) -->
+                <div class="settings-setup">
+                    <div class="settings-card">
+                        <h3><i class="fa-solid fa-sliders"></i> GAME SETUP</h3>
+                        
+                        <div class="setting-row">
+                            <label for="game-mode">Game Mode</label>
+                            <select id="game-mode">
+                                <option value="vs-cpu" selected>1 Player (vs CPU)</option>
+                                <option value="vs-player">2 Players (Local)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="score-limit">Match Limit</label>
+                            <select id="score-limit">
+                                <option value="3">First to 3</option>
+                                <option value="5" selected>First to 5</option>
+                                <option value="10">First to 10</option>
+                                <option value="999">Infinite Practice</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="arena-style">Arena Hazards</label>
+                            <select id="arena-style">
+                                <option value="clean">Clear Space</option>
+                                <option value="hazards" selected>Asteroid Field</option>
+                                <option value="vortex">Black Hole Arena</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="sound-toggle">Audio System</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="sound-toggle" checked>
+                                <label for="sound-toggle" class="slider"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-row">
+                            <label for="music-toggle">Synth BGM</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="music-toggle" checked>
+                                <label for="music-toggle" class="slider"></label>
+                            </div>
+                        </div>
+
+                        <button id="start-game-btn" class="glow-btn-primary">
+                            <span>LAUNCH BATTLE</span>
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Player 2 Customizer -->
+                <div class="player-setup card-p2">
+                    <div class="card-header">
+                        <i class="fa-solid fa-gamepad icon-p2"></i>
+                        <h2>PLAYER 2</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="p2-name">Pilot Name</label>
+                        <input type="text" id="p2-name" value="Neon Phantom" maxlength="15">
+                    </div>
+                    <div class="form-group">
+                        <label>Color Theme</label>
+                        <div class="color-picker-group">
+                            <button class="color-btn active" data-color="magenta" style="--btn-color: #ff007f;"></button>
+                            <button class="color-btn" data-color="purple" style="--btn-color: #b026ff;"></button>
+                            <button class="color-btn" data-color="orange" style="--btn-color: #ff6c00;"></button>
+                            <button class="color-btn" data-color="red" style="--btn-color: #ff003c;"></button>
+                        </div>
+                    </div>
+                    <div class="controls-guide">
+                        <h3>CONTROLS</h3>
+                        <div class="keys">
+                            <span class="key"><i class="fa-solid fa-arrow-up"></i></span>
+                            <span class="key-label">Thrust</span>
+                        </div>
+                        <div class="keys">
+                            <span class="key"><i class="fa-solid fa-arrow-left"></i></span>
+                            <span class="key"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span class="key-label">Rotate</span>
+                        </div>
+                        <div class="keys">
+                            <span class="key enter-key">Enter</span>
+                            <span class="key-label">Fire Weapon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GAMEPLAY HUD & CANVAS ================= -->
+        <section id="game-screen">
+            <!-- HUD (Heads Up Display) -->
+            <div id="game-hud">
+                <div class="hud-player-info p1-hud">
+                    <div class="hud-header">
+                        <span id="hud-p1-name" class="pilot-title p1-text">Cyber Hunter</span>
+                        <div class="score-badge p1-bg-glow" id="p1-score">0</div>
+                    </div>
+                    <div class="hud-stats">
+                        <div class="hud-stat-bar">
+                            <div class="bar-label">HP</div>
+                            <div class="bar-container"><div id="p1-hp-fill" class="bar-fill p1-bg" style="width: 100%;"></div></div>
+                        </div>
+                        <div class="hud-stat-bar">
+                            <div class="bar-label">SHD</div>
+                            <div class="bar-container"><div id="p1-shield-fill" class="bar-fill shield-bg" style="width: 0%;"></div></div>
+                        </div>
+                        <div class="weapon-indicator">
+                            <span class="weap-label">WEAPON:</span>
+                            <span id="p1-active-weapon" class="weap-name p1-text">PLASMA CANNON</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Center Info -->
+                <div class="match-center">
+                    <div class="match-mode" id="match-status-text">ROUND 1</div>
+                    <div class="controls-quick-bar">
+                        <button id="hud-pause-btn" title="Pause Game"><i class="fa-solid fa-pause"></i></button>
+                        <button id="hud-mute-btn" title="Toggle Mute"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>
+                </div>
+
+                <div class="hud-player-info p2-hud">
+                    <div class="hud-header">
+                        <div class="score-badge p2-bg-glow" id="p2-score">0</div>
+                        <span id="hud-p2-name" class="pilot-title p2-text">Neon Phantom</span>
+                    </div>
+                    <div class="hud-stats">
+                        <div class="hud-stat-bar">
+                            <div class="bar-label">HP</div>
+                            <div class="bar-container"><div id="p2-hp-fill" class="bar-fill p2-bg" style="width: 100%;"></div></div>
+                        </div>
+                        <div class="hud-stat-bar">
+                            <div class="bar-label">SHD</div>
+                            <div class="bar-container"><div id="p2-shield-fill" class="bar-fill shield-bg" style="width: 0%;"></div></div>
+                        </div>
+                        <div class="weapon-indicator text-right">
+                            <span class="weap-label">WEAPON:</span>
+                            <span id="p2-active-weapon" class="weap-name p2-text">PLASMA CANNON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Wrapper (for maintaining aspect ratio and adding effects) -->
+            <div id="canvas-container">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+        </section>
+
+        <!-- ================= PAUSE OVERLAY ================= -->
+        <div id="pause-overlay" class="overlay-panel">
+            <div class="glass-panel overlay-card">
+                <h2>BATTLE PAUSED</h2>
+                <div class="pause-actions">
+                    <button id="resume-btn" class="glow-btn-secondary"><i class="fa-solid fa-play"></i> Resume</button>
+                    <button id="restart-btn" class="glow-btn-secondary"><i class="fa-solid fa-rotate-right"></i> Restart Round</button>
+                    <button id="quit-btn" class="glow-btn-secondary"><i class="fa-solid fa-house"></i> Quit to Lobby</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= GAME OVER OVERLAY ================= -->
+        <div id="gameover-overlay" class="overlay-panel">
+            <div class="glass-panel overlay-card">
+                <h1 class="victory-title" id="winner-announcement">CYBER HUNTER WINS!</h1>
+                <p class="winner-subtitle">The arena has been dominated.</p>
+                
+                <div class="stats-table-wrapper">
+                    <h3>MATCH STATISTICS</h3>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>STATISTIC</th>
+                                <th id="stats-p1-header" class="p1-text">P1</th>
+                                <th id="stats-p2-header" class="p2-text">P2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rounds Won</td>
+                                <td id="stat-p1-score" class="p1-text font-bold">0</td>
+                                <td id="stat-p2-score" class="p2-text font-bold">0</td>
+                            </tr>
+                            <tr>
+                                <td>Shots Fired</td>
+                                <td id="stat-p1-shots">0</td>
+                                <td id="stat-p2-shots">0</td>
+                            </tr>
+                            <tr>
+                                <td>Accuracy</td>
+                                <td id="stat-p1-accuracy">0%</td>
+                                <td id="stat-p2-accuracy">0%</td>
+                            </tr>
+                            <tr>
+                                <td>Powerups Collected</td>
+                                <td id="stat-p1-powerups">0</td>
+                                <td id="stat-p2-powerups">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="gameover-actions">
+                    <button id="rematch-btn" class="glow-btn-primary">REMATCH <i class="fa-solid fa-rotate-right"></i></button>
+                    <button id="lobby-btn" class="glow-btn-secondary">LOBBY <i class="fa-solid fa-house"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Gameplay Logic -->
+    <script src="game.js"></script>
+</body>
+</html>
